@@ -1,0 +1,9 @@
+parameters:
+    level: 8
+    phpVersion: 80200
+    stubFiles:
+        - phpstan/CFPropertyList.stub
+    paths:
+        - lib
+        - tests
+        - example
