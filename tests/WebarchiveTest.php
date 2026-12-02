@@ -3,6 +3,8 @@
 use donatj\Webarchive;
 use CFPropertyList\CFPropertyList;
 use CFPropertyList\CFDictionary;
+use CFPropertyList\CFArray;
+use CFPropertyList\CFType;
 
 class WebarchiveTest extends PHPUnit\Framework\TestCase {
 
@@ -25,18 +27,20 @@ class WebarchiveTest extends PHPUnit\Framework\TestCase {
 
 		$main = $root->get('WebMainResource');
 		$this->assertInstanceOf('CFPropertyList\\CFDictionary', $main);
-		$this->assertSame('text/html', $main->get('WebResourceMIMEType')->getValue());
-		$this->assertSame('UTF-8', $main->get('WebResourceTextEncodingName')->getValue());
-		$this->assertSame('https://example.com/', $main->get('WebResourceURL')->getValue());
-		$this->assertSame($html, $main->get('WebResourceData')->getValue());
+		$this->assertSame('text/html', $this->resourceValue($main, 'WebResourceMIMEType'));
+		$this->assertSame('UTF-8', $this->resourceValue($main, 'WebResourceTextEncodingName'));
+		$this->assertSame('https://example.com/', $this->resourceValue($main, 'WebResourceURL'));
+		$this->assertSame($html, $this->resourceValue($main, 'WebResourceData'));
 
 		$subs = $root->get('WebSubresources');
+		$this->assertInstanceOf(CFArray::class, $subs);
 		// CFArray may not expose count(), so use toArray() for size check but keep CFDictionary access via get(0)
 		$this->assertSame(1, count($subs->toArray()));
 		$first = $subs->get(0);
-		$this->assertSame('text/css', $first->get('WebResourceMIMEType')->getValue());
-		$this->assertSame('https://example.com/style.css', $first->get('WebResourceURL')->getValue());
-		$this->assertSame($css, $first->get('WebResourceData')->getValue());
+		$this->assertInstanceOf(CFDictionary::class, $first);
+		$this->assertSame('text/css', $this->resourceValue($first, 'WebResourceMIMEType'));
+		$this->assertSame('https://example.com/style.css', $this->resourceValue($first, 'WebResourceURL'));
+		$this->assertSame($css, $this->resourceValue($first, 'WebResourceData'));
 
 		@unlink($tmp);
 	}
@@ -53,10 +57,12 @@ class WebarchiveTest extends PHPUnit\Framework\TestCase {
 
 		$plist = new CFPropertyList($tmp, CFPropertyList::FORMAT_BINARY);
 		$root  = $plist->getValue();
+		$this->assertInstanceOf(CFDictionary::class, $root);
 		$main  = $root->get('WebMainResource');
+		$this->assertInstanceOf(CFDictionary::class, $main);
 
-		$this->assertSame('text/html', $main->get('WebResourceMIMEType')->getValue());
-		$this->assertSame($html, $main->get('WebResourceData')->getValue());
+		$this->assertSame('text/html', $this->resourceValue($main, 'WebResourceMIMEType'));
+		$this->assertSame($html, $this->resourceValue($main, 'WebResourceData'));
 		$this->assertNull($main->get('WebResourceURL'));
 		$this->assertNull($main->get('WebResourceTextEncodingName'));
 
@@ -80,29 +86,34 @@ class WebarchiveTest extends PHPUnit\Framework\TestCase {
 
 		$plist = new CFPropertyList($tmp, CFPropertyList::FORMAT_BINARY);
 		$root  = $plist->getValue();
+		$this->assertInstanceOf(CFDictionary::class, $root);
 		$subs  = $root->get('WebSubresources');
+		$this->assertInstanceOf(CFArray::class, $subs);
 		$this->assertSame(3, count($subs->toArray()));
 
 		// 1: JS
 		$s0 = $subs->get(0);
-		$this->assertSame('application/javascript', $s0->get('WebResourceMIMEType')->getValue());
-		$this->assertSame('UTF-8', $s0->get('WebResourceTextEncodingName')->getValue());
-		$this->assertSame('https://example.com/app.js', $s0->get('WebResourceURL')->getValue());
-		$this->assertSame($js, $s0->get('WebResourceData')->getValue());
+		$this->assertInstanceOf(CFDictionary::class, $s0);
+		$this->assertSame('application/javascript', $this->resourceValue($s0, 'WebResourceMIMEType'));
+		$this->assertSame('UTF-8', $this->resourceValue($s0, 'WebResourceTextEncodingName'));
+		$this->assertSame('https://example.com/app.js', $this->resourceValue($s0, 'WebResourceURL'));
+		$this->assertSame($js, $this->resourceValue($s0, 'WebResourceData'));
 
 		// 2: PNG (no charset key expected)
 		$s1 = $subs->get(1);
-		$this->assertSame('image/png', $s1->get('WebResourceMIMEType')->getValue());
+		$this->assertInstanceOf(CFDictionary::class, $s1);
+		$this->assertSame('image/png', $this->resourceValue($s1, 'WebResourceMIMEType'));
 		$this->assertNull($s1->get('WebResourceTextEncodingName'));
-		$this->assertSame('https://example.com/image.png', $s1->get('WebResourceURL')->getValue());
-		$this->assertSame($img, $s1->get('WebResourceData')->getValue());
+		$this->assertSame('https://example.com/image.png', $this->resourceValue($s1, 'WebResourceURL'));
+		$this->assertSame($img, $this->resourceValue($s1, 'WebResourceData'));
 
 		// 3: JSON
 		$s2 = $subs->get(2);
-		$this->assertSame('application/json', $s2->get('WebResourceMIMEType')->getValue());
-		$this->assertSame('UTF-8', $s2->get('WebResourceTextEncodingName')->getValue());
-		$this->assertSame('https://example.com/data.json', $s2->get('WebResourceURL')->getValue());
-		$this->assertSame($json, $s2->get('WebResourceData')->getValue());
+		$this->assertInstanceOf(CFDictionary::class, $s2);
+		$this->assertSame('application/json', $this->resourceValue($s2, 'WebResourceMIMEType'));
+		$this->assertSame('UTF-8', $this->resourceValue($s2, 'WebResourceTextEncodingName'));
+		$this->assertSame('https://example.com/data.json', $this->resourceValue($s2, 'WebResourceURL'));
+		$this->assertSame($json, $this->resourceValue($s2, 'WebResourceData'));
 
 		@unlink($tmp);
 	}
@@ -120,14 +131,17 @@ class WebarchiveTest extends PHPUnit\Framework\TestCase {
 
 		$plist = new CFPropertyList($tmp, CFPropertyList::FORMAT_BINARY);
 		$root  = $plist->getValue();
+		$this->assertInstanceOf(CFDictionary::class, $root);
 		$subs  = $root->get('WebSubresources');
+		$this->assertInstanceOf(CFArray::class, $subs);
 		$s0    = $subs->get(0);
+		$this->assertInstanceOf(CFDictionary::class, $s0);
 
-		$this->assertSame('text/css', $s0->get('WebResourceMIMEType')->getValue());
-		$this->assertSame('https://example.com/a.css', $s0->get('WebResourceURL')->getValue());
-		$this->assertSame($css, $s0->get('WebResourceData')->getValue());
+		$this->assertSame('text/css', $this->resourceValue($s0, 'WebResourceMIMEType'));
+		$this->assertSame('https://example.com/a.css', $this->resourceValue($s0, 'WebResourceURL'));
+		$this->assertSame($css, $this->resourceValue($s0, 'WebResourceData'));
 		// Headers are stored as CFData; use ->getValue() to compare binary string
-		$this->assertSame($headers, $s0->get('WebResourceResponse')->getValue());
+		$this->assertSame($headers, $this->resourceValue($s0, 'WebResourceResponse'));
 
 		@unlink($tmp);
 	}
@@ -143,12 +157,21 @@ class WebarchiveTest extends PHPUnit\Framework\TestCase {
 		$wa->save($tmp);
 		$data = file_get_contents($tmp);
 		@unlink($tmp);
+		$this->assertIsString($data);
 
 		$plist = new CFPropertyList();
 		$plist->parse($data, CFPropertyList::FORMAT_BINARY);
 		$root = $plist->getValue();
-		$this->assertInstanceOf('CFPropertyList\\CFDictionary', $root);
+		$this->assertInstanceOf(CFDictionary::class, $root);
 		$main = $root->get('WebMainResource');
-		$this->assertSame('https://example.com/', $main->get('WebResourceURL')->getValue());
+		$this->assertInstanceOf(CFDictionary::class, $main);
+		$this->assertSame('https://example.com/', $this->resourceValue($main, 'WebResourceURL'));
+	}
+
+	private function resourceValue( CFDictionary $resource, string $key ): mixed {
+		$value = $resource->get($key);
+		$this->assertInstanceOf(CFType::class, $value);
+
+		return $value->getValue();
 	}
 }

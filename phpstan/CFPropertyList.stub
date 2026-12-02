@@ -1,0 +1,22 @@
+<?php
+
+namespace CFPropertyList;
+
+// Both get() methods return null for missing keys, despite their upstream annotations.
+abstract class CFType {}
+
+class CFDictionary {
+    /**
+     * @param string $key
+     * @return CFType|null
+     */
+    public function get($key) {}
+}
+
+class CFArray {
+    /**
+     * @param int $key
+     * @return CFType|null
+     */
+    public function get($key) {}
+}

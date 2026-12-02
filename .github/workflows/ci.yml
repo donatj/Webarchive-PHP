@@ -31,5 +31,8 @@ jobs:
       - name: Run tests
         run: ./vendor/bin/phpunit
 
+      - name: Run static analysis
+        run: ./vendor/bin/phpstan analyse --no-progress
+
       - name: Check generated documentation
         run: ./vendor/bin/mddoc --dry-run=true mddoc.xml

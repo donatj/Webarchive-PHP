@@ -11,6 +11,7 @@
 	},
 	"require-dev": {
 		"donatj/mddoc": "^0.14.1",
+		"phpstan/phpstan": "^2.3",
 		"phpunit/phpunit": "^11.5 || ^12.5"
 	},
 	"authors": [
