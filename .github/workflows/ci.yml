@@ -30,3 +30,6 @@ jobs:
 
       - name: Run tests
         run: ./vendor/bin/phpunit
+
+      - name: Check generated documentation
+        run: ./vendor/bin/mddoc --dry-run=true mddoc.xml
