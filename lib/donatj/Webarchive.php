@@ -42,15 +42,7 @@ class Webarchive {
 		$this->addDocument($this->mainDoc, $content, $url, $mime, $charset, $headers);
 	}
 
-	/**
-	 * @param CFDictionary $dict
-	 * @param string       $content
-	 * @param string|null  $url
-	 * @param string       $mime
-	 * @param string|null  $charset
-	 * @param string|null  $headers
-	 */
-	private function addDocument( CFDictionary $dict, $content, $url, $mime, $charset, $headers ): void {
+	private function addDocument( CFDictionary $dict, string $content, ?string $url, string $mime, ?string $charset, ?string $headers ): void {
 		$dict->add('WebResourceData', new CFData($content));
 		$dict->add('WebResourceMIMEType', new CFString($mime));
 
