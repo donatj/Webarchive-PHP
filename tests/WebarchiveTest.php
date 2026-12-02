@@ -6,7 +6,7 @@ use CFPropertyList\CFDictionary;
 
 class WebarchiveTest extends PHPUnit\Framework\TestCase {
 
-	public function testMainAndSubResourcesAreSerializedIntoBinaryPlist() {
+	public function testMainAndSubResourcesAreSerializedIntoBinaryPlist(): void {
 		$wa = new Webarchive();
 
 		$html = "<html><body>Hello</body></html>";
@@ -41,7 +41,7 @@ class WebarchiveTest extends PHPUnit\Framework\TestCase {
 		@unlink($tmp);
 	}
 
-	public function testOmittedOptionalFieldsAreNotPresent() {
+	public function testOmittedOptionalFieldsAreNotPresent(): void {
 		$wa = new Webarchive();
 
 		// Omit URL and charset
@@ -63,7 +63,7 @@ class WebarchiveTest extends PHPUnit\Framework\TestCase {
 		@unlink($tmp);
 	}
 
-	public function testMultipleSubResourcesPreserveOrderAndValues() {
+	public function testMultipleSubResourcesPreserveOrderAndValues(): void {
 		$wa = new Webarchive();
 		$wa->addMainResource('<html></html>');
 
@@ -107,7 +107,7 @@ class WebarchiveTest extends PHPUnit\Framework\TestCase {
 		@unlink($tmp);
 	}
 
-	public function testSubResourceWithHeadersStoredAsResponseCFData() {
+	public function testSubResourceWithHeadersStoredAsResponseCFData(): void {
 		$wa = new Webarchive();
 		$wa->addMainResource('<html></html>');
 
@@ -132,7 +132,7 @@ class WebarchiveTest extends PHPUnit\Framework\TestCase {
 		@unlink($tmp);
 	}
 
-	public function testOutputWritesBinaryPlistToPhpOutputUsingTempStream() {
+	public function testOutputWritesBinaryPlistToPhpOutputUsingTempStream(): void {
 		$wa = new Webarchive();
 		$wa->addMainResource('<html><body>Out</body></html>', 'https://example.com/');
 		$wa->addSubResource('x', 'https://example.com/x.txt', 'text/plain', 'UTF-8');

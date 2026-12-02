@@ -10,27 +10,15 @@ use CFPropertyList\CFString;
 
 class Webarchive {
 
-	/**
-	 * @var \CFPropertyList\CFPropertyList
-	 */
-	private $plist;
-	/**
-	 * @var \CFPropertyList\CFDictionary
-	 */
-	private $dict;
-	/**
-	 * @var \CFPropertyList\CFDictionary
-	 */
-	private $mainDoc;
-	/**
-	 * @var \CFPropertyList\CFArray
-	 */
-	private $subDocs;
+	private CFPropertyList $plist;
+	private CFDictionary $dict;
+	private CFDictionary $mainDoc;
+	private CFArray $subDocs;
 
 	/**
 	 * Webarchive constructor
 	 */
-	function __construct() {
+	public function __construct() {
 		$this->plist = new CFPropertyList();
 		$this->dict  = new CFDictionary();
 		$this->plist->add($this->dict);
@@ -62,7 +50,7 @@ class Webarchive {
 	 * @param string|null  $charset
 	 * @param string|null  $headers
 	 */
-	private function addDocument( CFDictionary $dict, $content, $url, $mime, $charset, $headers ) {
+	private function addDocument( CFDictionary $dict, $content, $url, $mime, $charset, $headers ): void {
 		$dict->add('WebResourceData', new CFData($content));
 		$dict->add('WebResourceMIMEType', new CFString($mime));
 
