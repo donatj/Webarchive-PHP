@@ -7,10 +7,11 @@
 	"license": "MIT",
 	"require": {
 		"rodneyrehm/plist" : "2.*",
-		"php"              : ">=5.3"
+		"php"              : ">=8.2"
 	},
 	"require-dev": {
-		"phpunit/phpunit": "~4.8|~8|~9"
+		"donatj/mddoc": "^0.14.1",
+		"phpunit/phpunit": "^11.5 || ^12.5"
 	},
 	"authors": [
 		{

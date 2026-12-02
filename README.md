@@ -11,7 +11,7 @@ A library for writing Apple Safari 'webarchive' files
 ## Requirements
 
 - **rodneyrehm/plist**: 2.*
-- **php**: >=5.3
+- **php**: >=8.2
 
 ## Installing
 
@@ -63,13 +63,19 @@ Webarchive constructor
 #### Method: Webarchive->addMainResource
 
 ```php
-function addMainResource($content [, $url = null [, $mime = 'text/html' [, $charset = 'UTF-8' [, $headers = null]]]])
+function addMainResource(
+	$content,
+	$url = null,
+	$mime = 'text/html',
+	$charset = 'UTF-8',
+	$headers = null,
+)
 ```
 
 Adds the Primary "MainResource" - which is the entry point into the web archive,  
 usually an HTML document.
 
-##### Parameters:
+##### Parameters
 
 - ***string*** `$content`
 - ***string*** | ***null*** `$url`
@@ -82,14 +88,20 @@ usually an HTML document.
 #### Method: Webarchive->addSubResource
 
 ```php
-function addSubResource($content, $url [, $mime = 'text/html' [, $charset = null [, $headers = null]]])
+function addSubResource(
+	$content,
+	$url,
+	$mime = 'text/html',
+	$charset = null,
+	$headers = null,
+)
 ```
 
 Adds a secondary resource. Images, JavaScript, XML, JSON, etc.  
   
 Resources to accompany the primary document.
 
-##### Parameters:
+##### Parameters
 
 - ***string*** `$content`
 - ***string*** | ***null*** `$url`
@@ -107,7 +119,7 @@ function save($filename)
 
 Save to a file
 
-##### Parameters:
+##### Parameters
 
 - ***string*** `$filename`
 
